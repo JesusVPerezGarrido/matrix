@@ -1,0 +1,43 @@
+NAME	:=	LinComb
+
+CPP		:= c++
+CFLAGS	:= -Wall -Werror -Wextra --std=c++98
+
+INCS	:= -Iinc
+HDRS	:=	$(addprefix inc/, \
+				Matrix.hpp \
+				Matrix.tpp \
+				Vector.hpp \
+				Vector.tpp)
+
+FILES	:=	main.cpp
+SRCS	:=	$(addprefix src/, $(FILES))
+OBJS	:=	$(addprefix	obj/, $(FILES:.cpp=.o))
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	@echo linking: $@
+	@$(CPP)  $(CFLAGS) $(OBJS) -o $@
+
+obj/%.o: src/%.cpp $(HDRS) | obj
+	@echo compiling: $(notdir $<)
+	@$(CPP) $(CFLAGS) $(INCS) -c $< -o $@
+
+obj:
+	@mkdir -p obj
+
+test: all
+	./$(NAME)
+
+clean:
+	@rm -rf obj
+	@echo removing middle files
+
+fclean: clean
+	@rm -f $(NAME)
+	@echo removing $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
