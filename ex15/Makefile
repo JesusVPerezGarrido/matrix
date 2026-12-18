@@ -3,7 +3,7 @@ NAME	:=	complex
 CPP		:= c++
 CFLAGS	:= -Wall -Werror -Wextra --std=c++98
 
-INCS	:= -Iinc -Item
+INCS	:= -Iinc -Itpt
 HDRS	:=	$(addprefix inc/, \
 				Matrix.hpp \
 				Vector.hpp \
