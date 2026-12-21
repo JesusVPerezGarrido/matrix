@@ -6,7 +6,7 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 15:54:32 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/13 12:16:27 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:11:26 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ void Matrix<T>::add_column(const Vector<T> &added)
 template <typename T>
 struct Matrix<T> Matrix<T>::operator + (const struct Matrix<T> &matrix) const
 {
-	if (this->size() != matrix.size())
+	if (this->get_shape() != matrix.get_shape() || this->size() != matrix.size())
 		throw std::length_error("matrixes size mismatch.");
 	Matrix<T> ret(this->rows, this->columns);
 	for (std::size_t i = 0; i < this->size(); i++)
@@ -110,7 +110,7 @@ struct Matrix<T> Matrix<T>::operator + (const struct Matrix<T> &matrix) const
 template <typename T>
 struct Matrix<T> Matrix<T>::operator - (const struct Matrix<T> &matrix) const
 {
-	if (this->get_shape() != matrix.get_shape() && this->size() != matrix.size())
+	if (this->get_shape() != matrix.get_shape() || this->size() != matrix.size())
 		throw std::length_error("matrixes size mismatch.");
 	Matrix<T> ret(this->rows, this->columns);
 	for (std::size_t i = 0; i < this->size(); i++)
@@ -132,7 +132,7 @@ struct Vector<T> Matrix<T>::operator * (const Vector<T> &vec) const
 {
 	if (this->columns != vec.size())
 		throw std::invalid_argument("vector and matrix do not have multipicable dimensions");
-	Vector<T> ret(vec.size());
+	Vector<T> ret(this->rows);
 	for (std::size_t i = 0; i < vec.size(); i++)
 		ret = ret + this->column(i) * vec[i];
 	return (ret);
@@ -229,12 +229,6 @@ bool Matrix<T>::is_square() const
 }
 
 template <typename T>
-Vector<T> Matrix<T>::flatten() const
-{
-	return Vector<T>(data);
-}
-
-template <typename T>
 Vector<T> Matrix<T>::column(size_t coln) const
 {
 	Vector<T> ret;
@@ -308,7 +302,6 @@ std::size_t Matrix<T>::rank(void) const
 {
 	Matrix<T> tmp = this->row_echelon();
 	std::size_t rank = 0;
-	std::cout << tmp;
 	for (std::size_t r = 0; r < tmp.rows; r++)
 	{
 		for (std::size_t c = 0; c < tmp.columns; c++)
@@ -326,27 +319,18 @@ std::size_t Matrix<T>::rank(void) const
 template <typename T>
 std::ostream &operator<<(std::ostream &output, const Matrix<T> &matrix)
 {
-	std::cout << "[";
+	output << "[";
 	for (std::size_t row = 0; row < matrix.rows; row++)
 	{
-		std::cout << "[";
+		outputcout << "[";
 		for (std::size_t column = 0; column < matrix.columns; column++)
 		{
 			if (column != 0)
 				output << ", ";
 			output << matrix.at(row, column);
 		}
-		std::cout << "]";
+		output << "]";
 	}
-	std::cout << "]";
+	output << "]";
 	return output;
-}
-
-template <typename T>
-Matrix<T> reshape(const Vector<T> &vector, std::size_t rows, std::size_t columns) {
-	if (rows != 0 && columns > static_cast<std::size_t>(-1) / rows)
-		throw std::length_error("matrix dimensions overflow");
-	if (vector.size() != rows * columns)
-		throw std::invalid_argument("vector size does not match matrix shape");
-	return Matrix<T>(rows, columns, vector.data);
 }

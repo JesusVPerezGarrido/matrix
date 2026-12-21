@@ -6,12 +6,21 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 15:54:32 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/08 13:04:27 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:29:53 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MATRIX_HPP
 # define MATRIX_HPP
+
+/**
+ * @file Matrix.hpp
+ * @brief Template-based matrix container for basic linear algebra operations.
+ *
+ * The matrix stores values in a flat vector and exposes row/column accessors on
+ * top of a column-major internal representation. It is designed for educational
+ * numerical code and lightweight linear algebra exercises.
+ */
 
 # include <cstddef>
 # include <iostream>
@@ -21,45 +30,153 @@
 
 # include "Vector.hpp"
 
-template <typename T> 
-struct	Matrix {
-	std::size_t rows;
-	std::size_t columns;
-	std::vector<T> data;
+/**
+ * @brief Dynamic matrix container with arithmetic and linear algebra helpers.
+ *
+ * @tparam T Element type stored in the matrix.
+ */
+template <typename T>
+struct Matrix {
+	std::size_t rows;      /**< Number of rows in the matrix. */
+	std::size_t columns;   /**< Number of columns in the matrix. */
+	std::vector<T> data;   /**< Flat storage of the matrix elements. */
 
+	/**
+	 * @brief Default constructor.
+	 *
+	 * Creates an empty matrix with zero rows and zero columns.
+	 */
 	Matrix();
+
+	/**
+	 * @brief Creates a matrix with the given dimensions.
+	 *
+	 * @param row_count Number of rows.
+	 * @param column_count Number of columns.
+	 */
 	Matrix(std::size_t row_count, std::size_t column_count);
-	Matrix(std::size_t row_count, std::size_t column_count, const std::vector<T> &values);
+
+	/**
+	 * @brief Creates a matrix from a flat list of values.
+	 *
+	 * @param row_count Number of rows.
+	 * @param column_count Number of columns.
+	 * @param values Elements to initialize the matrix with.
+	 */
+	Matrix(std::size_t row_count, std::size_t column_count,
+		const std::vector<T> &values);
+
+	/** @brief Destructor. */
 	~Matrix();
-	
+
+	/**
+	 * @brief Returns the matrix dimensions.
+	 * @return A pair containing the number of rows and columns.
+	 */
 	std::pair<std::size_t, std::size_t> get_shape() const;
+
+	/**
+	 * @brief Returns the total number of stored elements.
+	 * @return rows * columns.
+	 */
 	std::size_t size() const;
-	const T &at(size_t row, size_t col) const;
-	T &at(size_t row, size_t col);
-	
-	void set_shape(std::pair<std::size_t, std::size_t>);
+
+	/**
+	 * @brief Accesses a matrix element with bounds checking.
+	 *
+	 * @param row Zero-based row index.
+	 * @param col Zero-based column index.
+	 * @return Constant reference to the selected element.
+	 * @throws std::out_of_range If the indices are invalid.
+	 */
+	const T &at(std::size_t row, std::size_t col) const;
+
+	/**
+	 * @brief Accesses a matrix element with bounds checking.
+	 *
+	 * @param row Zero-based row index.
+	 * @param col Zero-based column index.
+	 * @return Reference to the selected element.
+	 * @throws std::out_of_range If the indices are invalid.
+	 */
+	T &at(std::size_t row, std::size_t col);
+
+	/**
+	 * @brief Appends a column vector to the right side of the matrix.
+	 *
+	 * @param added Column to be added.
+	 */
 	void add_column(const Vector<T> &added);
-	void add_row(const Vector<T> &added);
 	
-	struct Matrix<T> operator + (const struct Matrix<T> &matrix) const;
-	struct Matrix<T> operator - (const struct Matrix<T> &matrix) const;
-	struct Matrix<T> operator * (const T &scalar) const;
-	struct Vector<T> operator * (const Vector<T> &vec) const;
-	struct Matrix<T> operator * (const Matrix<T> &mat) const;
-	T &operator[] (std::size_t col);
+	/**
+	 * @brief Adds two matrices element-wise.
+	 * @param matrix Matrix to add.
+	 * @return Result of the addition.
+	 */
+	Matrix<T> operator + (const Matrix<T> &matrix) const;
+
+	/**
+	 * @brief Subtracts two matrices element-wise.
+	 * @param matrix Matrix to subtract.
+	 * @return Result of the subtraction.
+	 */
+	Matrix<T> operator - (const Matrix<T> &matrix) const;
+
+	/**
+	 * @brief Multiplies each matrix element by a scalar.
+	 * @param scalar Scalar multiplier.
+	 * @return Scaled matrix.
+	 */
+	template <typename U>
+	Matrix<T> operator * (const U &scalar) const;
+
+	/**
+	 * @brief Multiplies a matrix by a column vector.
+	 * @param vec Vector to multiply by.
+	 * @return Resulting vector.
+	 */
+	Vector<T> operator * (const Vector<T> &vec) const;
+
+	/**
+	 * @brief Multiplies two matrices using standard matrix multiplication.
+	 * @param mat Matrix to multiply by.
+	 * @return Product matrix.
+	 */
+	Matrix<T> operator * (const Matrix<T> &mat) const;
+
+	/**
+	 * @brief Direct access to underlying storage.
+	 * @param index Flat index into the matrix storage.
+	 * @return Reference to the corresponding element.
+	 */
+	T &operator[] (std::size_t index);
+
+	/**
+	 * @brief Direct access to underlying storage.
+	 * @param index Flat index into the matrix storage.
+	 * @return Constant reference to the corresponding element.
+	 */
 	const T &operator[] (std::size_t index) const;
 
-	
-	bool is_square() const;
-	Vector<T> flatten() const;
-	Vector<T> column(size_t coln) const;
+	/**
+	 * @brief Extracts a single column as a vector.
+	 * @param coln Zero-based column index.
+	 * @return The selected column values.
+	 * @throws std::out_of_range If the index is invalid.
+	 */
+	Vector<T> column(std::size_t coln) const;
+
 };
 
+/**
+ * @brief Streams a matrix to an output stream.
+ *
+ * @param output Output stream.
+ * @param matrix Matrix to print.
+ * @return Reference to the output stream.
+ */
 template <typename T>
 std::ostream &operator<<(std::ostream &output, const Matrix<T> &matrix);
-
-template <typename T>
-Matrix<T> reshape(const Vector<T> &vector, std::size_t rows, std::size_t columns);
 
 # include "Matrix.tpp"
 

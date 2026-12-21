@@ -3,14 +3,16 @@ NAME	:=	inverse
 CPP		:= c++
 CFLAGS	:= -Wall -Werror -Wextra --std=c++98
 
-INCS	:= -Iinc
+INCS	:= -Iinc -Itpt
 HDRS	:=	$(addprefix inc/, \
 				Matrix.hpp \
-				Matrix.tpp \
 				Vector.hpp \
+				funcs.hpp )
+TMPTS	:= $(addprefix tpt/, \
+				Matrix.tpp \
 				Vector.tpp \
-				funcs.hpp \
-				funcs.tpp)
+				funcs.tpp )
+
 
 FILES	:=	main.cpp
 SRCS	:=	$(addprefix src/, $(FILES))
@@ -20,14 +22,16 @@ all: $(NAME)
 
 $(NAME): $(OBJS)
 	@echo linking: $@
-	@$(CPP)  $(CFLAGS) $(OBJS) -o $@
+	@$(CPP) $(CFLAGS) $(OBJS) -o $@
 
-obj/%.o: src/%.cpp $(HDRS) | obj
+obj/%.o: src/%.cpp $(HDRS) $(TMPTS)| obj
 	@echo compiling: $(notdir $<)
 	@$(CPP) $(CFLAGS) $(INCS) -c $< -o $@
 
 obj:
+	@echo creating object directories
 	@mkdir -p obj
+	@mkdir -p obj/tests
 
 test: all
 	./$(NAME)

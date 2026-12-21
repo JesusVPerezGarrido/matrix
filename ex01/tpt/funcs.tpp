@@ -1,0 +1,33 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   funcs.tpp                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/05 13:01:50 by jeperez-          #+#    #+#             */
+/*   Updated: 2026/12/18 12:18:28 by jeperez-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "funcs.hpp"
+
+template <typename T>
+Vector<T> linear_combination(const std::vector<Vector<T> > &vectors,
+							const std::vector<float> &scalars)
+{
+	if (vectors.size() != scalars.size())
+		throw std::length_error("vector and scalar length mismatch.");
+	if (vectors.empty())
+		throw std::invalid_argument("linear combination call with empty lists.");
+	for (std::size_t i = 0; i + 1 < vectors.size(); ++i)
+	{
+		if (vectors[i].size() != vectors[i + 1].size())
+			throw std::length_error("vectors have different length.");
+	}
+
+	Vector<T> ret(vectors[0] * scalars[0]);
+	for (std::size_t i = 1; i < scalars.size(); ++i)
+		ret = ret + (vectors[i] * scalars[i]);
+	return ret;
+}

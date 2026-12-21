@@ -6,10 +6,12 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 11:03:33 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/08 15:30:30 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:26:32 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Vector.hpp"
+#include "Matrix.hpp"
 #include "funcs.hpp"
 
 void transpose(void)
@@ -45,6 +47,7 @@ void transpose(void)
 
 int main(void)
 {
+	std::cout << "=[ TEST TRANSPOSE ]=" << std::endl;
 	transpose();
 	return (0);
 }

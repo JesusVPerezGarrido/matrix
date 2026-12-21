@@ -6,7 +6,7 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 13:00:54 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/13 11:36:43 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/10/14 13:00:45 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@
  */
 template <typename T>
 Vector<T> linear_combination(const std::vector<Vector<T> > &vectors,
-							const std::vector<T> &scalars);
+							const std::vector<float> &scalars);
 
 /**
  * @brief Performs linear interpolation between two scalar values.
@@ -85,7 +85,7 @@ T dot_product(const Vector<T> &a, const Vector<T> &b);
  * @throws std::length_error If the vectors do not have the same size.
  */
 template <typename T>
-float cosine(const Vector<T> &a, const Vector<T> &b);
+T cosine(const Vector<T> &a, const Vector<T> &b);
 
 /**
  * @brief Computes the 3D cross product of two vectors.
@@ -101,6 +101,9 @@ float cosine(const Vector<T> &a, const Vector<T> &b);
  */
 template <typename T>
 Vector<T> cross_product(const Vector<T> &a, const Vector<T> &b);
+
+
+Matrix<float> projection(float fov, float ratio, float near, float far);
 
 # include "funcs.tpp"
 

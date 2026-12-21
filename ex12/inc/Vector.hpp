@@ -6,44 +6,144 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 15:54:32 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/09 11:58:32 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/10/13 11:45:00 by jeperez-          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef VECTOR_HPP
 # define VECTOR_HPP
+
+/**
+ * @file Vector.hpp
+ * @brief Template-based vector container for lightweight linear algebra tasks.
+ *
+ * This container wraps a std::vector and exposes a small set of arithmetic,
+ * indexing, and norm-related operations that are commonly used in numerical and
+ * geometric code exercises.
+ */
+
+# include <algorithm>
+# include <cmath>
 # include <cstddef>
 # include <iostream>
 # include <stdexcept>
 # include <vector>
-# include <cmath>
-# include <algorithm>
 
-template <typename T> 
-struct	Vector {
-	std::vector<T> data;
+/**
+ * @brief Dynamic vector container for basic algebraic operations.
+ *
+ * @tparam T Element type stored in the vector.
+ */
+template <typename T>
+struct Vector {
+	public:
+		std::vector<T> data; /**< Internal storage of vector elements. */
 
-	Vector();
-	Vector(std::size_t &size);
-	Vector(const std::vector<T> &values);
+		/**
+		 * @brief Default constructor.
+		 *
+		 * Creates an empty vector.
+		 */
+		Vector(void);
 
-	std::size_t size() const;
-	void add(const T &added);
-	
-	struct Vector<T> operator = (const struct Vector<T> &vector);
-	struct Vector<T> operator + (const struct Vector<T> &vector) const;
-	struct Vector<T> operator - (const struct Vector<T> &vector) const;
-	struct Vector<T> operator * (const T &scalar) const;
-	T &operator[] (std::size_t index);
-	const T &operator[] (std::size_t index) const;
+		/**
+		 * @brief Creates a vector of the given size.
+		 *
+		 * @param size Number of elements in the vector.
+		 */
+		Vector(std::size_t size);
 
-	float norm_1(void) const;
-	float norm(void) const;
-	float norm_inf(void) const;
+		/**
+		 * @brief Creates a vector from an existing std::vector.
+		 *
+		 * @param values Initial element values.
+		 */
+		Vector(const std::vector<T> &values);
 
+		/**
+		 * @brief Returns the number of elements in the vector.
+		 * @return Vector length.
+		 */
+		std::size_t size() const;
+
+		/**
+		 * @brief Appends a value to the end of the vector.
+		 * @param added Element to add.
+		 */
+		void add(const T &added);
+
+		/**
+		 * @brief Copies another vector into this one.
+		 * @param vector Vector to assign from.
+		 * @return Reference to this vector.
+		 */
+		Vector<T> &operator = (const Vector<T> &vector);
+
+		/**
+		 * @brief Adds two vectors element-wise.
+		 * @param vector Vector to add.
+		 * @return Resulting vector.
+		 */
+		Vector<T> operator + (const Vector<T> &vector) const;
+
+		/**
+		 * @brief Subtracts two vectors element-wise.
+		 * @param vector Vector to subtract.
+		 * @return Resulting vector.
+		 */
+		Vector<T> operator - (const Vector<T> &vector) const;
+
+		/**
+		 * @brief Multiplies a vector by a scalar.
+		 * @param scalar Value used for scaling.
+		 * @return Scaled vector.
+		 */
+		template <typename U>
+		Vector<T> operator * (const U &scalar) const;
+
+		/**
+		 * @brief Accesses an element by index.
+		 * @param index Zero-based index.
+		 * @return Reference to the requested value.
+		 * @throws std::out_of_range If the index is invalid.
+		 */
+		T &operator[] (std::size_t index);
+
+		/**
+		 * @brief Accesses an element by index.
+		 * @param index Zero-based index.
+		 * @return Constant reference to the requested value.
+		 * @throws std::out_of_range If the index is invalid.
+		 */
+		const T &operator[] (std::size_t index) const;
+
+		/**
+		 * @brief Computes the L1 norm of the vector.
+		 * @return Sum of absolute values.
+		 */
+		float norm_1() const;
+
+		/**
+		 * @brief Computes the Euclidean norm of the vector.
+		 * @return Square root of the sum of squared components.
+		 */
+		float norm() const;
+
+		/**
+		 * @brief Computes the infinity norm of the vector.
+		 * @return Maximum absolute value among the components.
+		 */
+		float norm_inf() const;
 };
 
-template <typename T> 
+/**
+ * @brief Streams a vector to an output stream.
+ *
+ * @param output Output stream.
+ * @param vector Vector to print.
+ * @return Reference to the output stream.
+ */
+template <typename T>
 std::ostream &operator<<(std::ostream &output, const Vector<T> &vector);
 
 # include "Vector.tpp"

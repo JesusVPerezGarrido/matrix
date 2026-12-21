@@ -6,10 +6,12 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 11:03:33 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/08 14:55:43 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:32:53 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Vector.hpp"
+#include "Matrix.hpp"
 #include "funcs.hpp"
 
 void test_row_echelon(void)
@@ -47,7 +49,7 @@ void test_row_echelon(void)
 	m4.at(0, 3) = 4;
 	m4.at(0, 4) = 28;
 	m4.at(1, 0) = 4;
-	m4.at(1, 1) = 2.5f;
+	m4.at(1, 1) = 2.5;
 	m4.at(1, 2) = 20;
 	m4.at(1, 3) = 4;
 	m4.at(1, 4) = -4;
@@ -61,6 +63,7 @@ void test_row_echelon(void)
 
 int main(void)
 {
+	std::cout << "=[ TEST ROW ECHELON ]=" << std::endl;
 	test_row_echelon();
 	return (0);
 }

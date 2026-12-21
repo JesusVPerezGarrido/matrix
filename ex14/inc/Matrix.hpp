@@ -6,7 +6,7 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 15:54:32 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/13 11:30:43 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:52:38 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -190,11 +190,6 @@ struct Matrix {
 	 */
 	bool is_square() const;
 
-	/**
-	 * @brief Flattens the matrix into a single vector.
-	 * @return The matrix elements in a linearized form.
-	 */
-	Vector<T> flatten() const;
 
 	/**
 	 * @brief Extracts a single column as a vector.
@@ -242,17 +237,7 @@ struct Matrix {
 template <typename T>
 std::ostream &operator<<(std::ostream &output, const Matrix<T> &matrix);
 
-/**
- * @brief Reshapes a vector into a matrix with the requested dimensions.
- *
- * @param vector Values to reshape.
- * @param rows Number of rows in the target matrix.
- * @param columns Number of columns in the target matrix.
- * @return Matrix containing the values in the new layout.
- * @throws std::length_error If the vector size does not match rows * columns.
- */
-template <typename T>
-Matrix<T> reshape(const Vector<T> &vector, std::size_t rows, std::size_t columns);
+
 
 # include "Matrix.tpp"
 

@@ -5,11 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/02 11:03:33 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/08 14:11:18 by jeperez-         ###   ########.fr       */
+/*   Created: 2026/110/02 11:03:33 by jeperez-          #+#    #+#             */
+/*   Updated: 2026/12/18 13:25:20 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Vector.hpp"
+#include "Matrix.hpp"
 #include "funcs.hpp"
 
 void test_linear_map(void)
@@ -53,11 +55,11 @@ void test_linear_map(void)
 	m5.at(1, 0) = 6;
 	m5.at(1 ,1) = 8;
 	std::cout << "linear_map("<< m5 << ", " << m4 << "): " << m5 * m4 << std::endl;
-
 }
 
 int main(void)
 {
+	std::cout << "=[ TEST LINEAR MAP ]=" << std::endl;
 	test_linear_map();
 	return (0);
 }

@@ -6,11 +6,13 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 11:03:33 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/08 10:42:29 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:22:15 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "funcs.hpp"
+#include "Matrix.hpp"
+#include "Vector.hpp"
 
 void test_cross_product(void)
 {
@@ -47,6 +49,7 @@ void test_cross_product(void)
 
 int main(void)
 {
+	std::cout << "=[ TEST CROSS PRODUCT ]=" << std::endl;
 	test_cross_product();
 	return (0);
 }

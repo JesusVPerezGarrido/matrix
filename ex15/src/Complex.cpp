@@ -6,7 +6,7 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:35:21 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/15 10:55:54 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:13:27 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,8 @@ Complex Complex::operator * (const float &other) const
 
 Complex Complex::operator / (const Complex &other) const
 {
+	if (other == Complex(0, 0))
+		throw std::invalid_argument("imposible division by 0.");
 	float r = (this->real * other.real + this->imaginary * other.imaginary) / (std::pow(other.real, 2) + std::pow(other.imaginary, 2));
 	float i = (this->imaginary * other.real - this->real * other.imaginary) / (std::pow(other.real, 2) + std::pow(other.imaginary, 2));
 	return (Complex(r, i));
@@ -112,6 +114,8 @@ Complex Complex::operator / (const Complex &other) const
 
 Complex Complex::operator / (const float &other) const
 {
+	if (other == 0)
+		throw std::invalid_argument("imposible division by 0.");
 	float r = this->real / other;
 	float i = this->imaginary / other;
 	return (Complex(r, i));
@@ -159,6 +163,8 @@ float Complex::abs(void) const
 
 Complex Complex::reciprocal(void) const
 {
+	if (*this == Complex(0, 0))
+		throw std::invalid_argument("imposible division by 0.");
 	float r = this->real / (std::pow(this->real, 2) + std::pow(this->imaginary, 2));
 	float i = -this->imaginary / (std::pow(this->real, 2) + std::pow(this->imaginary, 2));
 	return (Complex(r, i));

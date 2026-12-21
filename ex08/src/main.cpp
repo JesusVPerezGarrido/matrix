@@ -6,10 +6,12 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 11:03:33 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/08 15:30:50 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:41:12 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Vector.hpp"
+#include "Matrix.hpp"
 #include "funcs.hpp"
 
 void test_trace(void)
@@ -48,6 +50,7 @@ void test_trace(void)
 
 int main(void)
 {
+	std::cout << "=[ TEST TRACE ]=" << std::endl;
 	test_trace();
 	return (0);
 }

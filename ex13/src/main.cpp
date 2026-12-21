@@ -6,11 +6,14 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 11:03:33 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/13 14:19:06 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:49:35 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Vector.hpp"
+#include "Matrix.hpp"
 #include "funcs.hpp"
+
 void test_rank(void)
 {
 	Matrix<float> m1(Matrix<float>::identity(3));
@@ -47,9 +50,9 @@ void test_rank(void)
 	std::cout << "rank(" << m3 << "): " << m3.rank() << std::endl;
 }
 
-
 int main(void)
 {
+	std::cout << "=[ TEST RANK ]=" << std::endl;
 	test_rank();
 	return (0);
 }

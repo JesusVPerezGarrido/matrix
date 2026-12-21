@@ -6,7 +6,7 @@
 /*   By: jeperez- <jeperez-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:31:03 by jeperez-          #+#    #+#             */
-/*   Updated: 2026/10/15 10:55:05 by jeperez-         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:04:37 by jeperez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define COMPLEX_HPP
 
 # include <iostream>
+# include <stdexcept>
 # include <cmath>
 
 class Complex
